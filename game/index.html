@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mancing Nusantara — Game Mancing Indonesia 3D</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07293d; }
+  #gl, #game {
+    position: fixed; inset: 0; width: 100%; height: 100%; display: block;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #game { z-index: 2; }
+  #gl { filter: saturate(1.16) contrast(1.05); }
+  #vignette {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(10,18,38,0.30) 100%);
+  }
+  /* Dibaca screen reader, tidak ditampilkan: baris status permainan. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<canvas id="game" aria-label="Mancing Nusantara 3D: di PC tahan SPASI atau klik, di Android tahan layar, untuk mengatur tenaga lemparan; tekan atau tap saat ikan menyambar; tahan untuk menarik ikan sambil menjaga tegangan senar; jual tangkapan di toko"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script src="./vendor/three.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
